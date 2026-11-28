@@ -142,6 +142,10 @@ body{background:var(--surface);color:var(--on-surface);font-family:var(--sans);l
 .qr{display:flex;flex-direction:column;align-items:center;gap:12px;
   background:var(--surface-container-high);border-radius:var(--sh-l);padding:20px}
 .qrbox{background:var(--qrbg);padding:12px;border-radius:var(--sh-m);line-height:0;max-width:100%}
+/* QR size is derived, not chosen. 89 modules at ECC M; CSS reference
+   pixel = 0.2646mm; module floor 0.40mm => 135px minimum. 232px gives
+   0.690mm/module and scans to ~610mm, which covers a phone held up
+   across a table. tools/build-card.sh re-checks this on every build. */
 .qrbox svg{display:block;width:232px;height:232px;max-width:100%}
 .qrcap{font:var(--ts-body-s);letter-spacing:var(--ls-body-s);color:var(--on-surface-variant);
   text-align:center;max-width:22rem;text-wrap:balance;margin:0}
@@ -172,6 +176,7 @@ noscript .ns{display:block;font:var(--ts-body-s);letter-spacing:var(--ls-body-s)
   .card>.col-main{grid-column:1;grid-row:1}
   .card>details{grid-column:1/-1}
   .headline{font:var(--ts-display-s);letter-spacing:var(--ls-display-s)}
+  /* 252px = 0.749mm/module, scans to ~667mm: a laptop screen read by a phone. */
   .qrbox svg{width:252px;height:252px}
 }
 </style>

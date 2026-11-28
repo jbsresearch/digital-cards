@@ -68,6 +68,24 @@ pathlib.Path(sys.argv[2]).write_text(
   f'aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h{n}v{n}H0z"/>'
   f'<path fill="#000" d="{"".join(parts)}"/></svg>')
 print(f"  qr       error-correction M, {n} modules, {len(parts)} runs")
+
+# Scan geometry, checked rather than assumed. If the payload grows the module
+# count rises, each module gets physically smaller at a fixed CSS size, and
+# scanability degrades silently. This fails the build before that ships.
+MM_PER_PX = 25.4/96        # CSS reference pixel
+MIN_X_MM  = 0.40           # module width floor for phone cameras on screens
+SCAN_RATIO = 10            # min symbol width = scan distance / 10
+import sys
+bad = False
+for label, px in (("mobile", 232), ("desktop", 252)):
+    mm = px*MM_PER_PX; x = mm/n
+    print(f"           {label:<8} {px}px = {mm:.1f}mm, {x:.3f}mm/module, "
+          f"scans to ~{mm*SCAN_RATIO:.0f}mm")
+    if x < MIN_X_MM:
+        print(f"           !! {label} below the {MIN_X_MM}mm floor — enlarge it "
+              f"or trim the payload"); bad = True
+print(f"           floor for {n} modules: {MIN_X_MM*n/MM_PER_PX:.0f}px")
+if bad: sys.exit(1)
 PY
 
 node - "$DIR" "$JSON" "$VCF" <<'NODE'
