@@ -1,5 +1,11 @@
-<title>Telukdarie Card</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prof. Arnesh Telukdarie — Contact</title>
+<meta name="description" content="Contact card for Prof. Arnesh Telukdarie, Professor of Digital Business, Johannesburg Business School, University of Johannesburg.">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
 /* Material 3 tonal palette seeded from UJ orange; UJ orange itself kept as a
@@ -76,6 +82,17 @@ body{background:var(--surface);color:var(--on-surface);font-family:var(--sans);l
 
 /* Main card — M3 filled card */
 .card{background:var(--surface-container);border-radius:var(--sh-xl);padding:24px;display:flex;flex-direction:column;gap:20px}
+.col-main,.col-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+/* Tablet and desktop: details left, QR and action right, instead of one
+   narrow column stranded in the middle of a wide screen. */
+@media (min-width:760px){
+  .wrap{max-width:52rem;padding-block:40px}
+  .card{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding:32px}
+  .col-side{position:sticky;top:24px}
+  .card>details{grid-column:1/-1}
+  .headline{font-size:32px;line-height:40px}
+  .qrbox svg{width:252px;height:252px}
+}
 .ident{display:flex;flex-direction:column;gap:4px}
 /* No left accent bar: it indented this line 15px off the headline's edge. */
 .chair{
@@ -152,7 +169,8 @@ pre{margin:12px 0 0;padding:12px;background:var(--surface-container-high);border
 
 .foot{font-size:12px;line-height:16px;color:var(--on-surface-variant);text-align:center;text-wrap:balance;margin:0}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <div class="banner">
     <div class="txt">
@@ -163,6 +181,7 @@ pre{margin:12px 0 0;padding:12px;background:var(--surface-container-high);border
   </div>
 
   <div class="card">
+    <div class="col-main">
     <div class="ident">
       <h1 class="headline" id="f-name">Prof. Arnesh Telukdarie</h1>
       <p class="title-m" id="f-role">Professor of Digital Business</p>
@@ -185,10 +204,12 @@ pre{margin:12px 0 0;padding:12px;background:var(--surface-container-high);border
     <div class="list" id="f-rows"></div>
 
     <div class="links" id="f-links"></div>
-
+    </div>
+    <div class="col-side">
     <div class="qr">
       <div class="qrbox" id="qrbox"></div>
       <p class="qrcap" id="qrcap">Scan this and his full card saves straight into the phone. No app, no network.</p>
+    </div>
     </div>
 
     <details id="rawwrap">
@@ -354,3 +375,5 @@ document.getElementById("showraw").addEventListener("click", openRaw);
   }
 })();
 </script>
+</body>
+</html>
