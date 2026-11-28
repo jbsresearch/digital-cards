@@ -11,6 +11,13 @@
 <meta property="og:description" content="Professor of Digital Business · Johannesburg Business School, University of Johannesburg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A. Telukdarie">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#fff8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a120f" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
 /* Material 3 tonal palette seeded from UJ orange. Brand orange is reserved for
@@ -26,16 +33,18 @@
   --sans:'Roboto',system-ui,-apple-system,'Helvetica Neue',sans-serif;
   --mono:'Roboto Mono',ui-monospace,'SF Mono',Menlo,monospace;
   /* M3 type scale — values from material-web tokens/versions/v0_192/
-     _md-sys-typescale.scss. Roles, not ad-hoc sizes. */
-  --ts-display-s:400 36px/44px var(--sans);    --ls-display-s:0;
-  --ts-headline-l:400 32px/40px var(--sans);   --ls-headline-l:0;
-  --ts-headline-m:400 28px/36px var(--sans);   --ls-headline-m:0;
-  --ts-title-m:500 16px/24px var(--sans);      --ls-title-m:.15px;
-  --ts-body-m:400 14px/20px var(--sans);       --ls-body-m:.25px;
-  --ts-body-s:400 12px/16px var(--sans);       --ls-body-s:.4px;
-  --ts-label-l:500 14px/20px var(--sans);      --ls-label-l:.1px;
-  --ts-label-m:500 12px/16px var(--sans);      --ls-label-m:.5px;
-  --ts-label-s:500 11px/16px var(--sans);      --ls-label-s:.5px;
+     _md-sys-typescale.scss, expressed in rem so they follow the reader's
+     text-size setting. Apple HIG requires Dynamic Type support; px would
+     silently ignore it. Tracking is rem in Google's source too. */
+  --ts-display-s:400 2.25rem/2.75rem var(--sans);    --ls-display-s:0;
+  --ts-headline-l:400 2rem/2.5rem var(--sans);   --ls-headline-l:0;
+  --ts-headline-m:400 1.75rem/2.25rem var(--sans);   --ls-headline-m:0;
+  --ts-title-m:500 1rem/1.5rem var(--sans);      --ls-title-m:.009375rem;
+  --ts-body-m:400 .875rem/1.25rem var(--sans);       --ls-body-m:.015625rem;
+  --ts-body-s:400 .75rem/1rem var(--sans);       --ls-body-s:.025rem;
+  --ts-label-l:500 .875rem/1.25rem var(--sans);      --ls-label-l:.00625rem;
+  --ts-label-m:500 .75rem/1rem var(--sans);      --ls-label-m:.03125rem;
+  --ts-label-s:500 .6875rem/1rem var(--sans);      --ls-label-s:.03125rem;
   --sh-xs:4px; --sh-s:8px; --sh-m:12px; --sh-l:16px; --sh-xl:28px; --sh-full:999px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
