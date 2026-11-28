@@ -10,7 +10,7 @@ and no server**. Nothing here needs hosting to work.
 
 | Person | Folder |
 |---|---|
-| Prof. Arnesh Telukdarie | [`cards/telukdarie/`](cards/telukdarie/) |
+| Prof. Arnesh Telukdarie | [`telukdarie/`](telukdarie/) |
 
 ## What each folder holds
 
@@ -27,7 +27,7 @@ and no server**. Nothing here needs hosting to work.
 
 Edit the `CARD` block at the top of the `<script>` in `index.html`, then:
 
-    tools/build-card.sh cards/telukdarie
+    tools/build-card.sh telukdarie
 
 That regenerates the `.vcf` and every QR from the page, so they can never
 drift apart. Requires `qrencode` and `rsvg-convert` (`brew install qrencode librsvg`).

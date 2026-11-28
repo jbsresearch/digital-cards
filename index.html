@@ -1,0 +1,52 @@
+<title>JBS Contact Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{
+  --primary:#9c4210; --surface:#fff8f6; --on-surface:#211a17;
+  --surface-container:#fceae3; --on-surface-variant:#52443d;
+  --outline-variant:#d8c2b9; --uj:#f26522;
+  --sans:'Roboto',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#ffb694; --surface:#1a120f; --on-surface:#f0dfd8;
+  --surface-container:#271e1a; --on-surface-variant:#d8c2b9;
+  --outline-variant:#52443d; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --primary:#ffb694; --surface:#1a120f; --on-surface:#f0dfd8;
+  --surface-container:#271e1a; --on-surface-variant:#d8c2b9;
+  --outline-variant:#52443d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--on-surface);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:30rem;margin-inline:auto;padding-block:32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:28px;line-height:36px;font-weight:400;color:var(--on-surface)}
+.sub{margin:0;font-size:14px;line-height:20px;color:var(--on-surface-variant)}
+.rule{height:4px;width:56px;background:var(--uj);border-radius:2px}
+a.card{display:flex;align-items:center;gap:16px;min-height:72px;padding:16px 24px;
+  background:var(--surface-container);border-radius:28px;text-decoration:none;color:inherit}
+a.card:hover{outline:2px solid var(--primary);outline-offset:-2px}
+.nm{font-size:16px;line-height:24px;font-weight:500}
+.rl{font-size:14px;line-height:20px;color:var(--on-surface-variant)}
+.arrow{margin-left:auto;color:var(--primary);font-size:20px}
+.foot{font-size:12px;line-height:16px;color:var(--on-surface-variant);text-align:center;margin:0}
+</style>
+<div class="wrap">
+  <div>
+    <div class="rule" style="margin-bottom:16px"></div>
+    <h1>Contact cards</h1>
+    <p class="sub">Johannesburg Business School &middot; University of Johannesburg</p>
+  </div>
+  <a class="card" href="telukdarie/">
+    <span>
+      <span class="nm">Prof. Arnesh Telukdarie</span><br>
+      <span class="rl">Professor of Digital Business</span>
+    </span>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+  </a>
+  <p class="foot">Each card saves to your phone by scanning its QR &mdash; no app needed.</p>
+</div>
