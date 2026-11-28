@@ -1,0 +1,23 @@
+{
+  "honorific": "Prof.",
+  "first": "Arnesh",
+  "last": "Telukdarie",
+  "role": "Professor of Digital Business",
+  "chair": "SARChI Chair: Transdisciplinary Research Methodology and Network Building",
+  "unit": "Johannesburg Business School",
+  "org": "University of Johannesburg",
+  "focus": ["Artificial Intelligence", "Society 5.0", "Digital business",
+            "Transdisciplinary systems", "Sustainability"],
+  "rows": [
+    {"key":"Mobile",    "value":"+27 61 450 5948", "href":"tel:+27614505948",      "icon":"mobile"},
+    {"key":"Telephone", "value":"+27 11 559 1736", "href":"tel:+27115591736",      "icon":"tel"},
+    {"key":"Email",     "value":"arnesht@uj.ac.za","href":"mailto:arnesht@uj.ac.za","icon":"email"},
+    {"key":"Office",    "value":"JBS Park, 69 Kingsway Ave, Auckland Park, Johannesburg, 2092", "href":null, "icon":"office"}
+  ],
+  "adr": {"extended":"JBS Park","street":"69 Kingsway Ave","locality":"Auckland Park",
+          "region":"Johannesburg","postcode":"2092","country":"South Africa"},
+  "links": [
+    {"label":"Google Scholar","url":"https://scholar.google.com/citations?user=LpNn2QUAAAAJ"},
+    {"label":"Website","url":"https://www.jbs.ac.za"}
+  ]
+}

@@ -25,12 +25,21 @@ and no server**. Nothing here needs hosting to work.
 
 ## Updating someone's details
 
-Edit the `CARD` block at the top of the `<script>` in `index.html`, then:
+Edit `<name>/card.json`, then:
 
     tools/build-card.sh telukdarie
 
-That regenerates the `.vcf` and every QR from the page, so they can never
-drift apart. Requires `qrencode` and `rsvg-convert` (`brew install qrencode librsvg`).
+`card.json` is the single source of truth. The script regenerates the `.vcf`,
+the QR, and the contact rows, links and chips **as static HTML** inside the
+page's `BUILD:` markers.
+
+Every contact detail ships in the served HTML, and the save button points at a
+committed `.vcf`. The page works with JavaScript disabled, blocked, or still
+loading — which is the normal state on a conference network or inside an
+in-app browser. JavaScript only adds copy buttons and save feedback.
+
+Requires `qrencode` (`brew install qrencode`); `rsvg-convert` (`brew install
+librsvg`) only for regenerating the lock-screen image.
 
 ## Notes
 
