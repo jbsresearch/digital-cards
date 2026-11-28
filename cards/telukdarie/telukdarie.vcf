@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Telukdarie;Arnesh;;Prof.;
+FN:Prof. Arnesh Telukdarie
+ORG:University of Johannesburg;Johannesburg Business School
+TITLE:Professor of Digital Business | SARChI Chair: Transdisciplinary Research Methodology and Network Building
+TEL;TYPE=CELL,VOICE:+27 61 450 5948
+TEL;TYPE=WORK,VOICE:+27 11 559 1736
+EMAIL;TYPE=WORK,INTERNET:arnesht@uj.ac.za
+ADR;TYPE=WORK:;;JBS Park\, 69 Kingsway Ave\, Auckland Park\, Johannesburg\, 2092;;;;
+URL:https://www.jbs.ac.za
+URL;TYPE=GoogleScholar:https://scholar.google.com/citations?user=LpNn2QUAAAAJ
+NOTE:Focus: Artificial Intelligence\; Society 5.0\; Digital business\; Transdisciplinary systems\; Sustainability
+END:VCARD

@@ -1,0 +1,356 @@
+<title>Telukdarie Card</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Material 3 tonal palette seeded from UJ orange; UJ orange itself kept as a
+   brand surface for the logo tile only. One filled button = one primary action. */
+:root{
+  --primary:#9c4210; --on-primary:#ffffff;
+  --primary-container:#ffdbcb; --on-primary-container:#351000;
+  --surface:#fff8f6; --on-surface:#211a17;
+  --surface-container:#fceae3; --surface-container-high:#f6e3dc;
+  --on-surface-variant:#52443d;
+  --outline:#85736b; --outline-variant:#d8c2b9;
+  --uj-brand:#f26522; --on-uj-brand:#ffffff;
+  --qrbg:#ffffff;
+  --sans:'Roboto',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'Roboto Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  /* M3 shape scale */
+  --sh-xs:4px; --sh-s:8px; --sh-m:12px; --sh-l:16px; --sh-xl:28px; --sh-full:999px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#ffb694; --on-primary:#552100;
+  --primary-container:#7a3000; --on-primary-container:#ffdbcb;
+  --surface:#1a120f; --on-surface:#f0dfd8;
+  --surface-container:#271e1a; --surface-container-high:#322824;
+  --on-surface-variant:#d8c2b9;
+  --outline:#a08d85; --outline-variant:#52443d;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --primary:#ffb694; --on-primary:#552100;
+  --primary-container:#7a3000; --on-primary-container:#ffdbcb;
+  --surface:#1a120f; --on-surface:#f0dfd8;
+  --surface-container:#271e1a; --surface-container-high:#322824;
+  --on-surface-variant:#d8c2b9;
+  --outline:#a08d85; --outline-variant:#52443d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--on-surface);font-family:var(--sans);line-height:1.5}
+.wrap{
+  max-width:30rem;margin-inline:auto;padding-block:clamp(1rem,4vw,2rem);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:12px;
+}
+/* M3 type scale */
+.headline{font-size:28px;line-height:36px;font-weight:400;letter-spacing:0;color:var(--on-surface);margin:0;text-wrap:balance}
+.title-m{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0;color:var(--on-surface)}
+.body-m{font-size:14px;line-height:20px;font-weight:400;letter-spacing:.25px;margin:0;color:var(--on-surface-variant)}
+.label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+.label-m{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px}
+
+/* Banner — M3 filled card, primary-container */
+/* Padding matches .card exactly (24px) so the org name shares a left edge with
+   the headline and every row beneath it. */
+.banner{
+  background:var(--primary-container);color:var(--on-primary-container);
+  border-radius:var(--sh-xl);padding:24px;display:flex;align-items:center;gap:16px;
+}
+.banner .txt{display:flex;flex-direction:column;gap:0;min-width:0;flex:1}
+.banner .inst{font-size:16px;line-height:24px;font-weight:500;color:var(--on-primary-container)}
+.banner .unit{font-size:14px;line-height:20px;font-weight:400;color:var(--on-primary-container)}
+/* Empty state holds TEXT, so it must meet contrast: neutral tile, dark label.
+   Once the real mark is in it is a LOGO — exempt from text contrast — so the
+   tile becomes UJ orange exactly as UJ uses it. */
+.logotile{
+  flex:none;width:56px;height:56px;border-radius:var(--sh-m);
+  background:var(--surface-container-high);color:var(--on-surface-variant);
+  border:1px dashed var(--outline);
+  display:grid;place-items:center;text-align:center;
+  font-size:12px;line-height:16px;font-weight:500;letter-spacing:.4px;padding:8px;
+}
+.logotile.filled{padding:0;overflow:hidden;border:0;background:var(--uj-brand)}
+.logotile img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Main card — M3 filled card */
+.card{background:var(--surface-container);border-radius:var(--sh-xl);padding:24px;display:flex;flex-direction:column;gap:20px}
+.ident{display:flex;flex-direction:column;gap:4px}
+/* No left accent bar: it indented this line 15px off the headline's edge. */
+.chair{
+  font-size:14px;line-height:20px;color:var(--on-surface-variant);margin:4px 0 0;
+  text-wrap:pretty;
+}
+
+/* M3 filled button */
+.btn-filled{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;padding:0 24px;border:0;border-radius:var(--sh-full);
+  background:var(--primary);color:var(--on-primary);
+  font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:.1px;
+  cursor:pointer;text-decoration:none;position:relative;overflow:hidden;
+}
+.btn-filled::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .12s}
+.btn-filled:hover::after{opacity:.08}
+.btn-filled:active::after{opacity:.12}
+@media (prefers-reduced-motion:reduce){.btn-filled::after{transition:none}}
+.btn-filled svg{flex:none;width:20px;height:20px;fill:currentColor}
+
+.action{display:flex;flex-direction:column;gap:8px}
+.assist{font-size:12px;line-height:16px;color:var(--on-surface-variant);text-align:center;margin:0}
+.assist button{background:none;border:0;padding:0;font:inherit;color:var(--primary);text-decoration:underline;cursor:pointer}
+
+/* Focus chips — M3 outlined */
+.section{display:flex;flex-direction:column;gap:12px}
+.section h2{margin:0;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--on-surface-variant)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;min-height:32px;padding:0 16px;
+  border:1px solid var(--outline-variant);border-radius:var(--sh-s);
+  font-size:14px;line-height:20px;color:var(--on-surface);background:transparent;
+}
+
+/* M3 list items */
+.list{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--outline-variant);min-width:0}
+.item:last-child{border-bottom:0}
+.leading{
+  flex:none;width:40px;height:40px;border-radius:var(--sh-full);
+  background:var(--surface-container-high);display:grid;place-items:center;
+}
+.leading svg{width:20px;height:20px;fill:var(--on-surface-variant)}
+.itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.itxt .k{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px;color:var(--on-surface-variant)}
+.itxt .v{font-family:var(--mono);font-size:14px;line-height:20px;color:var(--on-surface);overflow-wrap:anywhere;user-select:all}
+.itxt .v.todo{font-family:var(--sans);font-style:italic;color:var(--on-surface-variant)}
+.iconbtn{
+  flex:none;width:44px;height:44px;border-radius:var(--sh-full);border:0;background:transparent;
+  display:grid;place-items:center;cursor:pointer;color:var(--on-surface-variant);
+  font-family:var(--sans);font-size:12px;font-weight:500;
+}
+.iconbtn:hover{background:var(--surface-container-high)}
+
+/* Links — M3 outlined buttons */
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{
+  display:inline-flex;align-items:center;min-height:40px;padding:0 16px;
+  border:1px solid var(--outline);border-radius:var(--sh-full);
+  color:var(--primary);font-size:14px;font-weight:500;letter-spacing:.1px;text-decoration:none;
+}
+.links a:hover{background:var(--surface-container-high)}
+
+.qr{display:flex;flex-direction:column;align-items:center;gap:12px}
+.qrbox{background:var(--qrbg);padding:12px;border-radius:var(--sh-m);line-height:0;max-width:100%}
+.qrbox svg{display:block;width:168px;height:168px;max-width:100%}
+.qrcap{font-size:12px;line-height:16px;color:var(--on-surface-variant);text-align:center;max-width:22rem;text-wrap:balance;margin:0}
+
+details{border-top:1px solid var(--outline-variant);padding-top:16px}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--on-surface-variant);letter-spacing:.1px}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:var(--sh-xs)}
+pre{margin:12px 0 0;padding:12px;background:var(--surface-container-high);border-radius:var(--sh-s);font-family:var(--mono);font-size:12px;line-height:20px;overflow-x:auto;white-space:pre;color:var(--on-surface)}
+
+.foot{font-size:12px;line-height:16px;color:var(--on-surface-variant);text-align:center;text-wrap:balance;margin:0}
+</style>
+
+<div class="wrap">
+  <div class="banner">
+    <div class="txt">
+      <span class="inst">University of Johannesburg</span>
+      <span class="unit" id="f-unit">Johannesburg Business School</span>
+    </div>
+    <div class="logotile" id="f-logo">UJ<br>logo</div>
+  </div>
+
+  <div class="card">
+    <div class="ident">
+      <h1 class="headline" id="f-name">Prof. Arnesh Telukdarie</h1>
+      <p class="title-m" id="f-role">Professor of Digital Business</p>
+      <p class="chair" id="f-chair"></p>
+    </div>
+
+    <div class="action">
+      <a class="btn-filled" id="save" href="#" download="contact.vcf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-8 4v-2h16v2H4z"/></svg>
+        Save to contacts
+      </a>
+      <p class="assist">Nothing happened? <button type="button" id="showraw">Copy the card text instead</button></p>
+    </div>
+
+    <div class="section">
+      <h2>Focus areas</h2>
+      <div class="chips" id="f-chips"></div>
+    </div>
+
+    <div class="list" id="f-rows"></div>
+
+    <div class="links" id="f-links"></div>
+
+    <div class="qr">
+      <div class="qrbox" id="qrbox"></div>
+      <p class="qrcap" id="qrcap">Scan this and his full card saves straight into the phone. No app, no network.</p>
+    </div>
+
+    <details id="rawwrap">
+      <summary>Card text (vCard)</summary>
+      <pre id="raw"></pre>
+      <button class="btn-filled" type="button" id="copyraw" style="margin-top:12px;min-height:40px;font-size:14px">Copy card text</button>
+    </details>
+  </div>
+
+  <p class="foot">One page, one job: his details in their phone before they walk away.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ======================= THE ONLY BLOCK TO EDIT ========================= */
+var CARD = {
+  // Paste a data: URI of the official UJ file, or an https URL. Left "",
+  // a labelled tile shows instead.
+  logo:      "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlVuaXZlcnNpdHkgb2YgSm9oYW5uZXNidXJnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAuOCAyMDAiID48Zz48cmVjdCBmaWxsPSIjRjI2NTIyIiB3aWR0aD0iMjAwLjgiIGhlaWdodD0iMjAwIi8+PGc+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTk2LjYsNjdjLTAuNy00LjQtMi4yLTguOC0yLjUtOS40Yy0wLjMtMC42LTEuNy01LjEtMy44LTguOSBjMC43LDQuNCwyLjIsOC44LDIuNSw5LjRDOTMuMSw1OC43LDk0LjUsNjMuMiw5Ni42LDY3IE03Ni43LDY2LjVjLTAuNiwwLTEuMS0wLjUtMS4xLTEuMmMwLTAuNywwLjUtMS4yLDEuMS0xLjIgYzAuNiwwLDEuMSwwLjUsMS4xLDEuMkM3Ny44LDY2LDc3LjMsNjYuNSw3Ni43LDY2LjUgTTgxLDEwMS42Yy0wLjcsMC0xLjQsMC0xLjgtMC42Yy0wLjEtMC4yLTAuMi0wLjUtMC4zLTAuN2MwLTAuMSwwLTAuMiwwLTAuMyBjLTEuNy05LjctMS43LTE5LjctMC4xLTI5LjRjMC4xLTAuNiwwLjItMS4yLDAuNi0xLjVjMC4zLTAuMywwLjgtMC4zLDEuMy0wLjNjNi43LTAuMiwxMy40LDAuOSwxOS43LDMuNCBjLTUuMS0zLjQtMTAuOS01LjMtMTYuOS01LjZjLTEuMi0wLjEtMi41LTAuMS0zLjItMS4yYy0wLjQtMC41LTAuNS0xLjItMC42LTEuOGMtMC41LTEuNi0xLjgtMi45LTMuMy0zLjQgYzEuOCwwLjQsMy41LDEuNyw0LjMsMy41YzAuMiwwLjQsMC42LDAuNSwxLDAuM2MxLjMtMC43LDIuOS0wLjgsNC40LTEuMmMxLjctMC41LDMuNS0xLjksMy4zLTMuOGwtNywyLjRsMy4yLTIuMWwtMC4xLDAgYzAuMi0wLjEsMC4zLTAuMiwwLjUtMC4zYzEuMi0wLjksMi4xLTIuNSwxLjQtMy44TDgxLDU5LjVsMi44LTNsMCwwYzAuMS0wLjEsMC4yLTAuMiwwLjMtMC4zYzEtMS4yLDEuNS0zLDAuNS00LjJsLTUsNS43bDEuOS0zLjYgbDAsMGMwLjEtMC4xLDAuMS0wLjIsMC4yLTAuNGMwLjYtMS40LDAuNy0zLjMtMC41LTQuMWwtMy42LDd2MGwwLjktMy42bDAsMGMwLjEtMC4zLDAuMi0wLjYsMC4yLTAuOWMwLjMtMS41LTAuMS0zLjUtMS40LTMuOSBMNzUuMyw1NmwwLjEtNC4ybDAsMGMwLTAuMSwwLTAuMiwwLTAuNGMtMC4xLTEuNS0wLjktMy4yLTIuMy0zLjNsMCw4bC0wLjktMy45bDAsMC4xYzAtMC4yLTAuMS0wLjUtMC4xLTAuN2MtMC40LTEuNS0xLjYtMy0zLTIuNyBsMS45LDcuNmwtMS43LTMuNWwwLDAuMWMtMC4xLTAuMi0wLjItMC40LTAuMy0wLjZjLTAuNy0xLjMtMi4zLTIuNC0zLjUtMS43bDMuNiw3bC0yLjEtMi40bDAsMGMtMC4zLTAuNC0wLjYtMC43LTAuOS0xLjEgYy0xLTEuMS0yLjgtMS44LTMuOS0wLjhsNS4xLDUuOGwtMy0yLjFsMCwwYy0wLjItMC4xLTAuNC0wLjMtMC42LTAuNGMtMS4yLTAuOC0zLjEtMS0zLjksMC4zbDYuMyw0LjNsLTQtMS41bDAuMSwwIGMtMC4xLDAtMC4xLDAtMC4yLTAuMWMtMS40LTAuNC0zLjItMC4yLTMuOCwxLjJjMiwxLjIsNC40LDEuNCw2LjUsMi4yYzIuNSwxLDUsMy4zLDQuMiw2LjNjLTAuMywxLjEtMS4xLDIuMS0yLDIuNyBjLTIuMSwxLjQtNC42LDEuMy03LDEuMmMtNC0wLjItNy45LTAuNi0xMS44LTEuMkM0MS45LDcxLjYsMzUsNzAsMzAuNSw2NC45Yy0wLjItMC4yLTAuMy0wLjQtMC41LTAuNWMxLjIsNC4zLDQuNCw3LjksOCwxMCBjMy43LDIuMiw4LjEsMy4xLDEyLjQsMy4zYy03LjEsMS4yLTE0LjctMS41LTE5LjctNy4xYzAuNiwxLjcsMS41LDMuMywyLjYsNC43YzIuMiwzLjEsNS41LDYuMiw1LjUsNi4ybDAuMSwwLjEgYzAsMC0wLjEsMC0wLjEtMC4xYzQuNyw0LjcsMTEuNiw2LjcsMTcuOCw1LjJjLTIuMSwxLjEtNC40LDEuNi02LjcsMS41bC0wLjEsMGMtMC41LDAtMS40LTAuMi0xLjgtMC4zYy0wLjUtMC4xLTEuMS0wLjMtMS4xLTAuMyBsMCwwYzAsMC0wLjEsMC0wLjEsMGMwLjEsMCwwLjEsMC4xLDAuMiwwLjFjMC40LDAuNCwxLjksMS42LDQuMywyLjZjMCwwLTAuMSwwLTAuMSwwYzQuMiwxLjcsMTAuOCwyLjksMTAuOCwyLjloMCBjMTAuNiw2LjIsMTkuNSwxNS42LDI1LjQsMjYuOWMtMC44LTQuMS0yLjYtOC01LjItMTEuMWMzLDIuNSw1LjQsNS44LDcsOS40YzAsMCwwLjgtMC43LDEuOS0xLjhsOS40LTguOGwtMC4xLDAgQzk0LjYsMTAzLjksODcuOCwxMDEuNyw4MSwxMDEuNiBNOTguNyw2OC4yYy0wLjItNi4yLTEuMy0xMi43LTEuNS0xMy42Yy0wLjItMC45LTEuMi03LjQtMi45LTEzLjNjMC4yLDYuMiwxLjMsMTIuNywxLjUsMTMuNiBDOTYsNTUuOCw5Nyw2Mi4zLDk4LjcsNjguMiBNMTI0LjEsNjYuNWMtMC42LDAtMS4xLTAuNS0xLjEtMS4yYzAtMC43LDAuNS0xLjIsMS4xLTEuMmMwLjYsMCwxLjEsMC41LDEuMSwxLjIgQzEyNS4yLDY2LDEyNC43LDY2LjUsMTI0LjEsNjYuNSBNMTUwLjQsNzcuNmM0LjMtMC4xLDguNi0xLDEyLjQtMy4zYzMuNi0yLjEsNi44LTUuNyw4LTEwYy0wLjIsMC4xLTAuMywwLjMtMC41LDAuNSBjLTQuNiw1LjEtMTEuNCw2LjgtMTcuNyw3LjdjLTMuOSwwLjYtNy45LDAuOS0xMS44LDEuMmMtMi40LDAuMS00LjksMC4yLTctMS4yYy0wLjktMC42LTEuNy0xLjYtMi0yLjdjLTAuOS0zLjEsMS43LTUuNCw0LjItNi4zIGMyLjItMC44LDQuNS0xLDYuNS0yLjJjLTAuNi0xLjQtMi40LTEuNy0zLjgtMS4yYy0xLjQsMC40LTIuNiwxLjQtNC4xLDEuNWw2LjMtNC4zYy0wLjgtMS4yLTIuNy0xLjEtMy45LTAuMyBjLTEuMiwwLjgtMi4yLDItMy42LDIuNWw1LjEtNS44Yy0xLjEtMS0yLjgtMC4zLTMuOSwwLjhjLTEsMS4xLTEuNywyLjUtMi45LDMuNGwzLjYtN2MtMS4zLTAuNy0yLjgsMC40LTMuNSwxLjcgYy0wLjcsMS4zLTEuMSwyLjktMiw0bDEuOS03LjZjLTEuNC0wLjMtMi42LDEuMi0zLDIuN2MtMC40LDEuNS0wLjQsMy4xLTEsNC41bDAtOGMtMS40LDAuMS0yLjMsMS44LTIuMywzLjMgYy0wLjEsMS41LDAuNCwzLDAuMSw0LjVsLTEuOC03LjVjLTEuNCwwLjUtMS44LDIuNC0xLjQsMy45YzAuMywxLjUsMS4xLDIuOSwxLjIsNC40bC0zLjYtN2MtMS4yLDAuOC0xLjIsMi43LTAuNSw0LjEgYzAuNiwxLjQsMS43LDIuNSwyLjEsMy45bC01LTUuN2MtMSwxLjEtMC41LDMsMC41LDQuMmMxLDEuMiwyLjMsMiwzLDMuM2wtNi4zLTQuM2MtMC43LDEuMywwLjIsMywxLjQsMy44IGMxLjIsMC45LDIuNiwxLjMsMy42LDIuNGwtNy0yLjRjLTAuMiwxLjksMS42LDMuMywzLjMsMy44YzEuNSwwLjQsMy4xLDAuNSw0LjQsMS4yYzAuNCwwLjIsMC44LDAsMS0wLjNjMC45LTEuOCwyLjUtMy4xLDQuMy0zLjUgYy0xLjUsMC41LTIuOCwxLjgtMy4zLDMuNGMtMC4yLDAuNi0wLjMsMS4zLTAuNiwxLjhjLTAuNywxLTIuMSwxLjEtMy4yLDEuMmMtNiwwLjMtMTEuOCwyLjItMTYuOSw1LjZjNi4zLTIuNCwxMy0zLjYsMTkuNy0zLjQgYzAuNCwwLDAuOSwwLDEuMywwLjNjMC40LDAuMywwLjYsMSwwLjYsMS41YzEuNiw5LjcsMS42LDE5LjctMC4xLDI5LjRjMCwwLjEsMCwwLjItMC4xLDAuM2MtMC4xLDAuMy0wLjEsMC41LTAuMywwLjcgYy0wLjQsMC42LTEuMiwwLjYtMS44LDAuNmMtNi44LDAuMS0xMy42LDIuMy0xOS4zLDYuMmwwLDBsOC4xLDcuN2wwLDBjMS43LDEuNiwzLDIuOSwzLDIuOWMxLjYtMy43LDQtNi45LDctOS40IGMtMi42LDMuMi00LjQsNy01LjIsMTEuMWM1LjgtMTEuMywxNC44LTIwLjcsMjUuNC0yNi45bDAsMGMwLDAsNS40LTAuOSw5LjYtMi40YzMuNy0xLjIsNS43LTMuMSw1LjctMy4xIGMtMC40LDAuMS0wLjcsMC4yLTEuMSwwLjNjLTAuMSwwLTAuMiwwLTAuNCwwLjFjLTAuMiwwLTAuNSwwLjEtMC43LDAuMWMtMC4xLDAtMC4zLDAtMC40LDBjLTIuNSwwLjItNS0wLjMtNy4yLTEuNSBjNi4zLDEuNSwxMy4yLTAuNiwxNy44LTUuMmMwLDAsMy42LTMuNSw1LjktNi44bDAsMGMwLjktMS4zLDEuNi0yLjcsMi4xLTQuMkMxNjUuMiw3Ni4xLDE1Ny41LDc4LjgsMTUwLjQsNzcuNiBNMTA4LDU4LjEgYzAuMy0wLjYsMS44LTUsMi41LTkuNGMtMi4xLDMuOC0zLjUsOC4zLTMuOCw4LjljLTAuMywwLjYtMS44LDUtMi41LDkuNEMxMDYuMyw2My4yLDEwNy43LDU4LjcsMTA4LDU4LjEgTTEwMC40LDY5LjEgYzAuOC04LjgsMC44LTE2LjMsMC43LTE3LjZjMC0xLjQsMC4xLTEwLjgtMC43LTE5LjVjLTAuOCw4LjgtMC44LDE4LjItMC43LDE5LjVDOTkuNyw1Mi44LDk5LjYsNjAuMywxMDAuNCw2OS4xIE0xMDIuMSw2OC45IGMyLjQtOSw0LjEtMTguMSw0LjUtMjcuNEMxMDQuMiw1MC41LDEwMi41LDU5LjYsMTAyLjEsNjguOSIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xMzcuNCwxMzcuNmMwLDEuMSwwLDIuMiwwLDMuNGMwLDAuMiwwLDAuNCwwLDAuNWgxLjN2LTAuNmMwLTEuMiwwLTIuMywwLTMuNSBjMC0wLjMsMC4xLTAuNSwwLjItMC44YzAuNy0xLjIsMS40LTIuMywyLjEtMy41YzAuNS0wLjgsMC45LTEuNSwxLjQtMi4zYy0wLjUsMC0wLjksMC0xLjMsMGMtMC4zLDAtMC41LDAuMS0wLjcsMC40IGMtMC43LDEuMi0xLjQsMi4zLTIuMSwzLjVjLTAuMSwwLjItMC4zLDAuNS0wLjUsMC44Yy0wLjEtMC4yLTAuMi0wLjQtMC4zLTAuNmMtMC43LTEuMi0xLjUtMi41LTIuMi0zLjdjLTAuMS0wLjEtMC4yLTAuMy0wLjMtMC4zIGMtMC41LDAtMSwwLTEuNiwwYzEuMiwxLjksMi4zLDMuOCwzLjUsNS42QzEzNy4zLDEzNi44LDEzNy40LDEzNy4yLDEzNy40LDEzNy42IE04My41LDEzMC45aC0xLjN2MTAuNmgxLjNWMTMwLjl6IE02MC4yLDEzOC45IGMwLjUsMi4xLDIuMiwzLjIsNC40LDIuOWMxLjktMC4yLDMuMi0xLjksMy4yLTRjMC0yLjIsMC00LjQsMC02LjVjMC0wLjEsMC0wLjMsMC0wLjRoLTEuNGMwLDAuMiwwLDAuNCwwLDAuNmMwLDIuMSwwLDQuMiwwLDYuMiBjMCwxLjYtMC45LDIuNi0yLjIsMi43Yy0xLjQsMC4xLTIuMy0wLjctMi42LTIuM2MtMC4xLTAuMy0wLjEtMC42LTAuMS0wLjljMC0xLjksMC0zLjgsMC01Ljh2LTAuNmgtMS40YzAsMC4xLDAsMC4yLDAsMC4zIGMwLDIuMiwwLDQuNSwwLDYuN0M2MCwxMzguMiw2MC4xLDEzOC42LDYwLjIsMTM4LjkgTTEwOS44LDE0OXYxLjNjNC4xLDAuMiw0NC43LDAsNDktMC42QzE1Ni43LDE0OS4yLDExMS4yLDE0OC42LDEwOS44LDE0OSBNNzEuOSwxMzIuOWMwLjIsMC4yLDAuMiwwLjMsMC4zLDAuNWMxLjcsMi42LDMuMyw1LjIsNSw3LjhjMC4xLDAuMSwwLjIsMC40LDAuNCwwLjRjMC41LDAsMS4xLDAsMS42LDB2LTEwLjdoLTEuNHY4LjUgYzAsMC0wLjEsMC0wLjEsMGMtMC4xLTAuMS0wLjItMC4zLTAuMy0wLjRjLTEuNi0yLjYtMy4zLTUuMi00LjktNy45Yy0wLjEtMC4xLTAuMi0wLjMtMC40LTAuM2MtMC41LDAtMSwwLTEuNiwwdjEwLjdoMS4zVjEzMi45eiBNMTE3LjcsMTM5LjljLTAuNSwwLjUtMS4yLDAuNi0xLjgsMC41Yy0wLjctMC4xLTEuMy0wLjUtMS43LTEuMWMtMC40LDAuNC0wLjcsMC43LTEuMiwxLjJjMC4yLDAuMiwwLjQsMC4zLDAuNiwwLjQgYzEuNCwxLjEsMi45LDEuMyw0LjUsMC41YzEuMi0wLjYsMS43LTEuNywxLjctM2MwLTEuNC0wLjgtMi4yLTItMi42Yy0wLjMtMC4xLTAuNS0wLjItMC44LTAuM2MtMC40LTAuMi0wLjgtMC4zLTEuMi0wLjUgYy0wLjctMC4zLTAuOS0wLjktMC45LTEuNmMwLjEtMC42LDAuNS0xLjEsMS4yLTEuM2MxLTAuMywxLjgsMCwyLjUsMC44YzAuNC0wLjMsMC43LTAuNywxLjItMWMtMC40LTAuMy0wLjctMC42LTEtMC44IGMtMS4zLTAuNi0yLjUtMC42LTMuOCwwYy0xLjQsMC44LTEuOSwyLjQtMS4zLDRjMC40LDAuOCwxLDEuMywxLjgsMS42YzAuNywwLjMsMS40LDAuNSwyLjEsMC44IEMxMTguNSwxMzcuOSwxMTguNiwxMzkuMiwxMTcuNywxMzkuOSBNMTIzLjUsMTMwLjloLTEuNHYxMC42aDEuNFYxMzAuOXogTTkxLDE1MC4zdi0xLjNjLTAuMSwwLTAuMiwwLTAuMywwYy02LjIsMC0xMi41LDAtMTguNywwIGMtNC43LDAtOS4zLDAuMS0xNCwwLjFjLTQuNSwwLjEtOS4xLDAuMi0xMy42LDAuM2MtMC43LDAtMS41LDAuMS0yLjIsMC4yQzQ2LjMsMTUwLjEsODkuNywxNTAuNiw5MSwxNTAuMyBNMTI4LjYsMTQxLjVoMS40di05LjMgaDMuMWMwLTAuNCwwLTAuNywwLTFjMC0wLjEsMC0wLjMsMC0wLjRoLTcuN3YxLjRoMy4yVjE0MS41eiBNMTA2LjIsMTM2LjhjMC41LDAsMC45LDAsMS4zLDBjMC4xLDAsMC4zLDAuMSwwLjMsMC4zIGMwLjcsMS40LDEuNSwyLjgsMi4yLDQuMmMwLjEsMC4xLDAuMiwwLjMsMC4zLDAuM2MwLjUsMCwxLDAsMS42LDBjLTAuOS0xLjctMS44LTMuMi0yLjctNC44YzAuMi0wLjEsMC40LTAuMSwwLjYtMC4yIGMxLjEtMC40LDEuOC0xLjYsMS44LTIuOWMtMC4xLTEuNC0wLjgtMi41LTIuMS0yLjdjLTEuNS0wLjItMy0wLjEtNC41LTAuMnYxMC43aDEuM1YxMzYuOHogTTEwNi4yLDEzMi4yYzAuOCwwLDEuNiwwLDIuMywwIGMxLjIsMC4xLDEuOCwxLDEuNSwyLjJjLTAuMiwwLjctMC43LDEtMS4yLDEuMWMtMC44LDAuMS0xLjcsMC4xLTIuNiwwLjJWMTMyLjJ6IE0xMDIuNSwxNDAuMWgtNS4zdi0zLjNoNC42di0xLjRoLTQuNnYtMy4xaDUgdi0xLjRoLTYuNHYxMC42aDYuN1YxNDAuMXogTTk3LjgsMTUzLjJjMiwwLDMuNS0xLjYsMy41LTMuOGMwLTIuMy0xLjQtMy44LTMuNS0zLjhjLTIsMC0zLjUsMS42LTMuNSwzLjggQzk0LjMsMTUxLjYsOTUuOCwxNTMuMiw5Ny44LDE1My4yIE05Ny44LDE0Ni42YzEuNSwwLDIuNiwxLjIsMi42LDIuOWMwLDEuNi0xLjEsMi45LTIuNiwyLjhjLTEuNCwwLTIuNS0xLjItMi41LTIuOSBDOTUuMywxNDcuOCw5Ni40LDE0Ni42LDk3LjgsMTQ2LjYgTTEwNi44LDE0OC45aC0zdi0yLjFoMy4zdi0xaC00LjJ2Ny4yaDAuOXYtMy4xaDNWMTQ4Ljl6IE0xMjcuNiwxNjIuNWMwLjItMC4xLDAuNC0wLjIsMC41LTAuMyBjMC4zLTAuNCwwLjgtMC44LDAuOS0xLjNjMC42LTEuNy0wLjUtMy4zLTIuMi0zLjRjLTEuNC0wLjEtMi43LDAtNC4xLDB2MTAuN2MxLjQsMCwyLjcsMCw0LDBjMC4yLDAsMC41LTAuMSwwLjctMC4yIGMxLjMtMC40LDIuMS0xLjQsMi4xLTIuNmMwLTAuNy0wLjEtMS4zLTAuNC0xLjhDMTI4LjgsMTYzLDEyOC4zLDE2Mi43LDEyNy42LDE2Mi41IE0xMjQuMSwxNTguOGMwLjgsMCwxLjYtMC4xLDIuNCwwIGMwLjgsMC4xLDEuMiwwLjcsMS4yLDEuNWMwLDAuOC0wLjQsMS40LTEuMSwxLjVjLTAuOCwwLjEtMS42LDAtMi41LDBWMTU4Ljh6IE0xMjYuOCwxNjYuN2MtMC45LDAuMi0xLjgsMC4yLTIuOCwwLjN2LTMuNyBjMC45LDAsMS44LTAuMSwyLjcsMGMwLjksMC4xLDEuNCwwLjgsMS40LDEuN0MxMjguMSwxNjUuOCwxMjcuNywxNjYuNSwxMjYuOCwxNjYuNyBNMTA3LDE2My4zaDQuNlYxNjJIMTA3di0zLjJoNXYtMS4zaC02LjR2MTAuNyBoNi43di0xLjRIMTA3VjE2My4zeiBNMTE4LjgsMTYyLjZjLTAuOC0wLjMtMS42LTAuNi0yLjQtMC45Yy0wLjgtMC4zLTEuMS0wLjktMS0xLjdjMC4xLTAuNywwLjctMS4yLDEuNC0xLjMgYzAuOS0wLjIsMS43LDAuMSwyLjMsMC45YzAuNC0wLjQsMC43LTAuNywxLjEtMS4xYy0wLjEtMC4xLTAuMS0wLjItMC4yLTAuM2MtMS4xLTEtMi4zLTEuMS0zLjctMC44Yy0xLjQsMC4zLTIuMywxLjMtMi40LDIuNiBjLTAuMSwxLjQsMC41LDIuNSwxLjgsMy4yYzAuNCwwLjIsMC45LDAuMywxLjMsMC41YzAuMywwLjEsMC43LDAuMywxLDAuNGMwLjgsMC41LDEsMS41LDAuMywyLjJjLTAuMywwLjMtMC44LDAuNi0xLjIsMC43IGMtMSwwLjItMS44LTAuMS0yLjUtMWMtMC40LDAuMy0wLjgsMC42LTEuMiwxYzAuMSwwLjEsMC4yLDAuMiwwLjIsMC4zYzAuMSwwLjEsMC4yLDAuMiwwLjIsMC4yYzEuMSwxLDIuNCwxLjEsMy43LDAuOCBjMS43LTAuMywyLjctMS43LDIuNS0zLjZDMTIwLjIsMTYzLjcsMTE5LjcsMTYzLDExOC44LDE2Mi42IE0xMzkuMywxNTcuNWgtMS4zYzAsMi4yLDAsNC4zLDAsNi40YzAsMC40LDAsMC44LTAuMSwxLjEgYy0wLjMsMS4zLTEuMSwyLTIuMywyYy0xLjEsMC0yLjEtMC43LTIuNC0xLjljLTAuMS0wLjQtMC4xLTAuOS0wLjItMS4zYzAtMS45LDAtMy44LDAtNS44di0wLjZoLTEuNHYwLjVjMCwyLjEsMCw0LjIsMCw2LjMgYzAsMi4zLDEuNSw0LDMuNiw0LjFjMi4zLDAuMSw0LTEuNCw0LjEtMy44YzAuMS0yLjMsMC00LjcsMC03QzEzOS4zLDE1Ny42LDEzOS4zLDE1Ny41LDEzOS4zLDE1Ny41IE0xNTkuNCwxNjMuMnYtMS4xaC0zLjV2MS40IGgyLjFjMCwwLjksMCwxLjcsMCwyLjZjMCwwLjMtMC4xLDAuNS0wLjQsMC42Yy0wLjUsMC4xLTEsMC4yLTEuNSwwLjNjLTIuNywwLjItNC42LTEuOS00LjMtNC44YzAuMi0yLjIsMS44LTMuOCwzLjktMy43IGMxLDAsMS44LDAuNCwyLjQsMS4xYzAuNC0wLjQsMC43LTAuNywxLjEtMS4xYy0wLjMtMC4yLTAuNS0wLjUtMC44LTAuNmMtMS0wLjctMi4xLTAuNy0zLjMtMC43Yy0yLjMsMC4xLTQuMiwxLjctNC43LDQuMiBjLTAuNSwyLjYsMC41LDUuMiwyLjUsNi4zYzIuMSwxLjEsNC4yLDAuOCw2LjItMC4yYzAuMS0wLjEsMC4yLTAuNCwwLjItMC41QzE1OS40LDE2NS43LDE1OS40LDE2NC41LDE1OS40LDE2My4yIE00Ni45LDE1Ny41IGgtMS40djAuNmMwLDIuMSwwLDQuMywwLDYuNGMwLDAuNCwwLDAuOS0wLjEsMS4zYy0wLjIsMC45LTAuOCwxLjQtMS43LDEuMmMtMC43LTAuMS0wLjktMC42LTEuMi0xLjJjLTAuNCwwLjEtMC44LDAuMy0xLjIsMC40IGMwLjEsMS4xLDAuOCwxLjksMS44LDIuMmMyLjEsMC42LDMuOC0wLjgsMy44LTMuMWMwLTIuNCwwLTQuOCwwLTcuM0M0Ni45LDE1Ny43LDQ2LjksMTU3LjYsNDYuOSwxNTcuNSBNMTQ4LjUsMTYxLjUgYzAuOC0yLTAuNS00LTIuNS00LjFjLTEuMiwwLTIuNCwwLTMuNiwwYy0wLjEsMC0wLjIsMC0wLjMsMHYxMC43aDEuM3YtNC43YzAuNCwwLDAuNywwLDEuMSwwYzAuMywwLDAuNSwwLjEsMC42LDAuNCBjMC43LDEuNCwxLjQsMi43LDIuMSw0LjFjMC4xLDAuMSwwLjIsMC4zLDAuMywwLjNjMC41LDAsMC45LDAsMS41LDBjLTAuOS0xLjctMS44LTMuMy0yLjctNC45QzE0Ny40LDE2MywxNDguMSwxNjIuNSwxNDguNSwxNjEuNSBNMTQzLjQsMTYyLjF2LTMuNGMxLDAsMi0wLjEsMywwLjNjMC42LDAuMywwLjksMC44LDAuOSwxLjVjMCwwLjctMC4yLDEuMi0wLjgsMS41Yy0wLjMsMC4xLTAuNiwwLjItMC44LDAuMiBDMTQ0LjksMTYyLjIsMTQ0LjIsMTYyLjEsMTQzLjQsMTYyLjEgTTc2LjksMTU3LjljLTAuMS0wLjMtMC4zLTAuNS0wLjYtMC40Yy0wLjQsMC4xLTAuNy0wLjItMSwwLjRjLTEuMSwyLjgtMi4zLDUuNi0zLjQsOC40IGMtMC4yLDAuNi0wLjUsMS4yLTAuOCwxLjljMC41LDAsMC45LDAsMS4zLDBjMC4yLDAsMC40LTAuMiwwLjQtMC4zYzAuMy0wLjcsMC41LTEuMywwLjgtMmMwLjEtMC4xLDAuMy0wLjMsMC40LTAuMyBjMS40LDAsMi43LDAsNC4xLDBjMC4zLDAsMC40LDAuMSwwLjUsMC40YzAuMiwwLjYsMC40LDEuMywwLjcsMS45YzAsMC4xLDAuMiwwLjMsMC4zLDAuM2MwLjUsMCwwLjksMCwxLjUsMCBjLTAuMS0wLjItMC4yLTAuNC0wLjItMC42Qzc5LjUsMTY0LjQsNzguMSwxNjEuMSw3Ni45LDE1Ny45IE03NC4xLDE2NC4yYzAuNi0xLjYsMS4yLTMuMiwxLjktNC45YzAuNiwxLjcsMS4yLDMuMywxLjgsNC45SDc0LjF6IE0xMDEuMywxNjYuMWMtMC4yLTAuMi0wLjItMC4zLTAuMy0wLjVjLTEuNi0yLjYtMy4zLTUuMi00LjktNy44Yy0wLjEtMC4yLTAuMy0wLjQtMC40LTAuNGMtMC41LDAtMSwwLTEuNiwwdjEwLjdoMS4zdi04LjcgYzAuMiwwLjIsMC4zLDAuNCwwLjMsMC41YzEuNywyLjYsMy4zLDUuMiw1LDcuOGMwLjEsMC4yLDAuMywwLjMsMC40LDAuNGMwLjUsMCwxLDAsMS41LDB2LTEwLjdoLTEuNFYxNjYuMXogTTU0LjIsMTU3LjIgYy0zLDAtNS4zLDIuNC01LjMsNS41YzAsMy4yLDIuMyw1LjYsNS4zLDUuNmMzLDAsNS4xLTIuNCw1LjEtNS42QzU5LjMsMTU5LjUsNTcuMiwxNTcuMiw1NC4yLDE1Ny4yIE01NS44LDE2Ni42IGMtMS40LDAuNy0yLjgsMC41LTQuMS0wLjZjLTEuNC0xLjMtMS43LTMuOC0wLjctNS42YzAuOS0xLjYsMi44LTIuMyw0LjUtMS42YzEuNSwwLjYsMi40LDIuMiwyLjQsNC4yIEM1Ny45LDE2NC41LDU3LjMsMTY1LjksNTUuOCwxNjYuNiBNNjguMSwxNjEuOEg2M3YtNC40aC0xLjN2MTAuN0g2M3YtNC45aDUuMXY0LjloMS4zdi0xMC43aC0xLjNWMTYxLjh6IE05Mi43LDEzMC45IGMtMSwyLjgtMiw1LjctMyw4LjZjLTAuMS0wLjItMC4xLTAuMy0wLjItMC40Yy0wLjgtMi4zLTEuNS00LjYtMi4zLTYuOWMtMC41LTEuNC0wLjUtMS40LTEuOC0xLjNjMCwwLTAuMSwwLTAuMiwwIGMwLjEsMC4yLDAuMSwwLjMsMC4yLDAuNWMxLjEsMy4xLDIuMyw2LjIsMy40LDkuM2MwLjQsMSwwLjEsMC44LDEuMSwwLjhjMC40LDAsMC41LTAuMSwwLjctMC41YzEuMS0zLjIsMi4zLTYuMywzLjQtOS41IGMwLjEtMC4yLDAuMS0wLjQsMC4yLTAuN0g5Mi43eiBNODkuNywxNjYuMWMtMC4yLTAuMy0wLjMtMC40LTAuMy0wLjVjLTEuNi0yLjYtMy4yLTUuMS00LjctNy43Yy0wLjEtMC4xLTAuMi0wLjQtMC4zLTAuNCBjLTAuNiwwLTEuMiwwLTEuNywwdjEwLjdoMS40di04LjdjMC4yLDAuMywwLjMsMC40LDAuNCwwLjVjMS43LDIuNiwzLjMsNS4yLDUsNy44YzAuMSwwLjIsMC4zLDAuMywwLjQsMC4zYzAuNSwwLDEsMCwxLjUsMHYtMTAuNyBoLTEuNFYxNjYuMXoiLz48L2c+PC9nPjwvc3ZnPg==",
+
+  honorific: "Prof.",
+  first:     "Arnesh",
+  last:      "Telukdarie",
+  role:      "Professor of Digital Business",
+  unit:      "Johannesburg Business School",
+  org:       "University of Johannesburg",
+  chair:     "SARChI Chair: Transdisciplinary Research Methodology and Network Building",
+
+  focus:     ["Artificial Intelligence", "Society 5.0", "Digital business",
+              "Transdisciplinary systems", "Sustainability"],
+
+  mobile:    "+27 61 450 5948",
+  tel:       "+27 11 559 1736",
+  email:     "arnesht@uj.ac.za",
+  office:    "JBS Park, 69 Kingsway Ave, Auckland Park, Johannesburg, 2092",
+  website:   "https://www.jbs.ac.za",
+  scholar:   "https://scholar.google.com/citations?user=LpNn2QUAAAAJ",
+  linkedin:  "",
+  orcid:     ""
+};
+/* ======================================================================== */
+
+var ICON = {
+  mobile: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7a2 2 0 00-2 2v18a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2zm0 18H7V5h10v14z"/></svg>',
+  tel:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
+  email:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+  office: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>'
+};
+
+function esc(s){ return String(s).replace(/([,;\\])/g,"\\$1"); }
+function has(v){ return typeof v === "string" && v.trim() !== ""; }
+
+var fullName = [CARD.honorific, CARD.first, CARD.last].filter(has).join(" ");
+
+function vcard(c){
+  var L = ["BEGIN:VCARD","VERSION:3.0"];
+  L.push("N:" + esc(c.last) + ";" + esc(c.first) + ";;" + esc(c.honorific || "") + ";");
+  L.push("FN:" + esc(fullName));
+  L.push("ORG:" + esc(c.org) + (has(c.unit) ? ";" + esc(c.unit) : ""));
+  L.push("TITLE:" + esc(c.role + (has(c.chair) ? " | " + c.chair : "")));
+  if(has(c.mobile))   L.push("TEL;TYPE=CELL,VOICE:" + esc(c.mobile));
+  if(has(c.tel))      L.push("TEL;TYPE=WORK,VOICE:" + esc(c.tel));
+  if(has(c.email))    L.push("EMAIL;TYPE=WORK,INTERNET:" + esc(c.email));
+  if(has(c.office))   L.push("ADR;TYPE=WORK:;;" + esc(c.office) + ";;;;");
+  if(has(c.website))  L.push("URL:" + esc(c.website));
+  if(has(c.scholar))  L.push("URL;TYPE=GoogleScholar:" + esc(c.scholar));
+  if(has(c.linkedin)) L.push("URL;TYPE=LinkedIn:" + esc(c.linkedin));
+  if(has(c.orcid))    L.push("URL;TYPE=ORCID:" + esc(c.orcid));
+  if(c.focus && c.focus.length) L.push("NOTE:" + esc("Focus: " + c.focus.join("; ")));
+  L.push("END:VCARD");
+  return L.join("\r\n");
+}
+var VC = vcard(CARD);
+
+(function(){
+  var slot = document.getElementById("f-logo"), src = CARD.logo;
+  if(!has(src)) return;
+  if(src.indexOf("data:image/") !== 0 && src.indexOf("https://") !== 0) return;
+  var img = new Image();
+  img.alt = "University of Johannesburg";
+  img.onload = function(){ slot.textContent=""; slot.className="logotile filled"; slot.appendChild(img); };
+  img.src = src;
+})();
+
+document.getElementById("f-name").textContent = fullName;
+document.getElementById("f-role").textContent = CARD.role;
+document.getElementById("f-unit").textContent = CARD.unit;
+
+var chairEl = document.getElementById("f-chair");
+if(has(CARD.chair)){ chairEl.textContent = CARD.chair; }
+else { chairEl.textContent = "Research chair — to confirm"; chairEl.style.fontStyle="italic"; }
+
+var chips = document.getElementById("f-chips");
+(CARD.focus && CARD.focus.length ? CARD.focus : ["to confirm"]).forEach(function(t){
+  var s = document.createElement("span"); s.className="chip"; s.textContent=t; chips.appendChild(s);
+});
+
+[["Mobile","mobile"],["Telephone","tel"],["Email","email"],["Office","office"]].forEach(function(pair){
+  var label = pair[0], key = pair[1], v = CARD[key];
+  var item = document.createElement("div"); item.className="item";
+  var lead = document.createElement("div"); lead.className="leading"; lead.innerHTML = ICON[key];
+  var txt  = document.createElement("div"); txt.className="itxt";
+  var k = document.createElement("span"); k.className="k"; k.textContent=label;
+  var val = document.createElement("span"); val.className="v" + (has(v)?"":" todo");
+  val.textContent = has(v) ? v : "to confirm";
+  txt.appendChild(k); txt.appendChild(val);
+  item.appendChild(lead); item.appendChild(txt);
+  if(has(v)){
+    var b = document.createElement("button");
+    b.className="iconbtn"; b.type="button"; b.textContent="Copy";
+    b.setAttribute("aria-label","Copy " + label.toLowerCase());
+    b.addEventListener("click", function(){ copyText(val.textContent.trim(), b); });
+    item.appendChild(b);
+  }
+  document.getElementById("f-rows").appendChild(item);
+});
+
+var linkWrap = document.getElementById("f-links");
+[["Website","website"],["Google Scholar","scholar"],["LinkedIn","linkedin"],["ORCID","orcid"]].forEach(function(p){
+  var v = CARD[p[1]];
+  if(!has(v) || v.indexOf("https://") !== 0) return;
+  var a = document.createElement("a");
+  a.href=v; a.target="_blank"; a.rel="noopener"; a.textContent=p[0];
+  linkWrap.appendChild(a);
+});
+if(!linkWrap.children.length) linkWrap.remove();
+
+document.getElementById("raw").textContent = VC;
+
+(function(){
+  var a = document.getElementById("save");
+  try{
+    a.href = URL.createObjectURL(new Blob([VC], {type:"text/vcard;charset=utf-8"}));
+    a.setAttribute("download", CARD.last.toLowerCase() + "-" + CARD.first.toLowerCase() + ".vcf");
+  }catch(e){ a.addEventListener("click", function(ev){ ev.preventDefault(); openRaw(); }); }
+})();
+
+function copyText(text, btn){
+  var o = btn.textContent;
+  function done(){ btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1600); }
+  function fail(){ btn.textContent="Select"; setTimeout(function(){btn.textContent=o;},1800); }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fail); return;
+    }
+  }catch(e){}
+  fail();
+}
+function openRaw(){ var d=document.getElementById("rawwrap"); d.open=true; d.scrollIntoView({block:"nearest"}); }
+document.getElementById("copyraw").addEventListener("click", function(){ copyText(VC, this); });
+document.getElementById("showraw").addEventListener("click", openRaw);
+
+(function(){
+  var box = document.getElementById("qrbox");
+  try{
+    if(typeof qrcode !== "function") throw new Error("qr unavailable");
+    var q = qrcode(0,"L"); q.addData(VC); q.make();
+    box.innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+  }catch(e){
+    box.parentNode.removeChild(box);
+    document.getElementById("qrcap").textContent =
+      "QR unavailable here. On the live page it carries the full card for an offline scan.";
+  }
+})();
+</script>
